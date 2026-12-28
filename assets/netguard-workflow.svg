@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="220" viewBox="0 0 860 220" fill="none" role="img" aria-label="Spectral NetGuard animated DSP signal chain and harmonic comb trace">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    @keyframes beam-trace {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes comb-pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .trace-pulse { stroke-dasharray: 90 90; animation: beam-trace 3.2s linear infinite; }
+    .comb-marker { animation: comb-pulse 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .trace-pulse, .comb-marker { animation: none; }
+    }
+  </style>
+
+  <rect width="860" height="220" rx="12" fill="#111214"/>
+  <rect x="0.5" y="0.5" width="859" height="219" rx="12" stroke="#2B2D31" stroke-width="1"/>
+
+  <!-- Connectors + SMIL traveling packets -->
+  <path d="M200 54 L238 54" stroke="#3C3F46" stroke-width="1.6"/>
+  <path d="M410 54 L448 54" stroke="#3C3F46" stroke-width="1.6"/>
+  <path d="M620 54 L658 54" stroke="#FF5A1F" stroke-opacity="0.65" stroke-width="1.6"/>
+
+  <polygon points="238,54 231,50 231,58" fill="#FF5A1F"/>
+  <polygon points="448,54 441,50 441,58" fill="#FF5A1F"/>
+  <polygon points="658,54 651,50 651,58" fill="#FF5A1F"/>
+
+  <circle r="3.2" fill="#FF5A1F">
+    <animateMotion dur="1.5s" repeatCount="indefinite" path="M200 54 L238 54"/>
+  </circle>
+  <circle r="3.2" fill="#FF5A1F">
+    <animateMotion dur="1.6s" repeatCount="indefinite" path="M410 54 L448 54"/>
+  </circle>
+  <circle r="3.2" fill="#FF5A1F">
+    <animateMotion dur="1.5s" repeatCount="indefinite" path="M620 54 L658 54"/>
+  </circle>
+
+  <!-- Node 1: PCAP / RF Stream -->
+  <rect x="28" y="22" width="172" height="64" rx="8" fill="#1A1B1E" stroke="#3C3F46" stroke-width="1.25"/>
+  <text x="114" y="50" text-anchor="middle" fill="#EDE8DF" font-size="13.5" font-weight="600" class="sans">PCAP / RF Stream</text>
+  <text x="114" y="70" text-anchor="middle" fill="#9A948A" font-size="10.5" class="mono">5-tuple · IAT</text>
+
+  <!-- Node 2: Butterworth IIR -->
+  <rect x="238" y="22" width="172" height="64" rx="8" fill="#1A1B1E" stroke="#3C3F46" stroke-width="1.25"/>
+  <text x="324" y="50" text-anchor="middle" fill="#EDE8DF" font-size="13.5" font-weight="600" class="sans">Butterworth IIR</text>
+  <text x="324" y="70" text-anchor="middle" fill="#9A948A" font-size="10.5" class="mono">SOS passband</text>
+
+  <!-- Node 3: 300s Macro FFT -->
+  <rect x="448" y="22" width="172" height="64" rx="8" fill="#1A1B1E" stroke="#3C3F46" stroke-width="1.25"/>
+  <text x="534" y="50" text-anchor="middle" fill="#EDE8DF" font-size="13.5" font-weight="600" class="sans">300s Macro FFT</text>
+  <text x="534" y="70" text-anchor="middle" fill="#9A948A" font-size="10.5" class="mono">Welch · Lomb</text>
+
+  <!-- Node 4: Power Cepstrum -->
+  <rect x="658" y="22" width="174" height="64" rx="8" fill="#1A1B1E" stroke="#FF5A1F" stroke-width="1.5"/>
+  <text x="745" y="50" text-anchor="middle" fill="#EDE8DF" font-size="13.5" font-weight="600" class="sans">Power Cepstrum</text>
+  <text x="745" y="70" text-anchor="middle" fill="#FF5A1F" font-size="10.5" class="mono">comb f0..5f0</text>
+
+  <!-- Embedded Oscilloscope & Harmonic Comb Frame -->
+  <rect x="28" y="106" width="804" height="96" rx="8" fill="#1A1B1E" stroke="#2B2D31" stroke-width="1"/>
+  <text x="44" y="124" fill="#9A948A" font-size="9.5" letter-spacing="0.06em" class="mono">HARMONIC COMB // CEPSTRUM TRACE</text>
+  <text x="816" y="124" text-anchor="end" fill="#FF5A1F" font-size="9.5" class="mono">macro 300s</text>
+
+  <!-- Horizontal baseline & grid -->
+  <line x1="44" y1="150" x2="816" y2="150" stroke="#EDE8DF" stroke-opacity="0.08" stroke-width="0.8" stroke-dasharray="2 5"/>
+  <line x1="44" y1="170" x2="816" y2="170" stroke="#EDE8DF" stroke-opacity="0.08" stroke-width="0.8" stroke-dasharray="2 5"/>
+  <line x1="44" y1="190" x2="816" y2="190" stroke="#2B2D31" stroke-width="1"/>
+
+  <!-- Vertical dashed f0 / 2f0 / 3f0 markers -->
+  <g class="comb-marker">
+    <text x="230" y="135" text-anchor="middle" fill="#FF5A1F" font-size="10" font-weight="600" class="mono">f0</text>
+    <line x1="230" y1="140" x2="230" y2="190" stroke="#FF5A1F" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="430" y="135" text-anchor="middle" fill="#FF5A1F" font-size="10" font-weight="600" class="mono">2f0</text>
+    <line x1="430" y1="140" x2="430" y2="190" stroke="#FF5A1F" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="630" y="135" text-anchor="middle" fill="#FF5A1F" font-size="10" font-weight="600" class="mono">3f0</text>
+    <line x1="630" y1="140" x2="630" y2="190" stroke="#FF5A1F" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- Dual Bone ghost trace + Ignition Orange primary harmonic wave -->
+  <path d="M44 186 L92 182 L138 185 L186 181 L212 182 L230 162 L248 182 L292 185 L340 180 L388 183 L414 181 L430 169 L446 181 L498 184 L548 180 L592 183 L614 181 L630 175 L646 181 L700 185 L756 181 L816 185"
+        fill="none" stroke="#EDE8DF" stroke-opacity="0.34" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M44 184 L82 182 L118 185 L156 181 L200 183 L216 180 L230 148 L244 180 L276 184 L318 181 L356 183 L396 180 L416 180 L430 158 L444 180 L482 184 L526 181 L568 183 L604 181 L616 180 L630 168 L644 180 L686 184 L734 181 L778 183 L816 182"
+        fill="none" stroke="#FF5A1F" stroke-opacity="0.65" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M44 184 L82 182 L118 185 L156 181 L200 183 L216 180 L230 148 L244 180 L276 184 L318 181 L356 183 L396 180 L416 180 L430 158 L444 180 L482 184 L526 181 L568 183 L604 181 L616 180 L630 168 L644 180 L686 184 L734 181 L778 183 L816 182"
+        fill="none" stroke="#FF5A1F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" class="trace-pulse"/>
+</svg>

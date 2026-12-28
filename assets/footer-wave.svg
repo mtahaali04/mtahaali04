@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="64" viewBox="0 0 1200 64" fill="none" role="img" aria-label="Animated oscilloscope wave divider">
+  <style>
+    @keyframes osc-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-300px); }
+    }
+    @keyframes osc-scroll-slow {
+      from { transform: translateX(0); }
+      to { transform: translateX(-300px); }
+    }
+    .wave-fast { animation: osc-scroll 5s linear infinite; }
+    .wave-slow { animation: osc-scroll-slow 8s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-fast, .wave-slow { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="footer-clip">
+      <rect x="0" y="0" width="1200" height="64"/>
+    </clipPath>
+    <linearGradient id="edge-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#FFF" stop-opacity="1"/>
+      <stop offset="88%" stop-color="#FFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade-mask">
+      <rect x="0" y="0" width="1200" height="64" fill="url(#edge-fade)"/>
+    </mask>
+  </defs>
+
+  <g clip-path="url(#footer-clip)" mask="url(#fade-mask)">
+    <!-- Baseline hairline -->
+    <line x1="0" y1="32" x2="1200" y2="32" stroke="#2B2D31" stroke-width="1"/>
+
+    <!-- Faint Bone ghost carrier wave -->
+    <g class="wave-slow">
+      <path d="M0 32 C50 8 100 56 150 32 C200 8 250 56 300 32 C350 8 400 56 450 32 C500 8 550 56 600 32 C650 8 700 56 750 32 C800 8 850 56 900 32 C950 8 1000 56 1050 32 C1100 8 1150 56 1200 32 C1250 8 1300 56 1350 32 C1400 8 1450 56 1500 32"
+            fill="none" stroke="#EDE8DF" stroke-opacity="0.28" stroke-width="1.1"/>
+    </g>
+
+    <!-- Primary Ignition Orange oscilloscope wave -->
+    <g class="wave-fast">
+      <path d="M0 32 C37.5 14 75 50 112.5 32 C132 22 142 42 150 32 C187.5 14 225 50 262.5 32 C282 22 292 42 300 32 C337.5 14 375 50 412.5 32 C432 22 442 42 450 32 C487.5 14 525 50 562.5 32 C582 22 592 42 600 32 C637.5 14 675 50 712.5 32 C732 22 742 42 750 32 C787.5 14 825 50 862.5 32 C882 22 892 42 900 32 C937.5 14 975 50 1012.5 32 C1032 22 1042 42 1050 32 C1087.5 14 1125 50 1162.5 32 C1182 22 1192 42 1200 32 C1237.5 14 1275 50 1312.5 32 C1332 22 1342 42 1350 32 C1387.5 14 1425 50 1462.5 32 C1482 22 1492 42 1500 32"
+            fill="none" stroke="#FF5A1F" stroke-width="1.65" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" fill="none" role="img" aria-label="Muhammad Taha Ali — Systems Programming, Linux Security, and DSP">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    @keyframes dot-ping {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes beam-flow {
+      from { stroke-dashoffset: 56; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes core-ping {
+      0% { r: 6; opacity: 0.85; }
+      100% { r: 17; opacity: 0; }
+    }
+    @keyframes wave-slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-160px); }
+    }
+    .ping-dot { transform-box: fill-box; transform-origin: center; animation: dot-ping 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .beam { stroke-dasharray: 12 44; animation: beam-flow 2.4s linear infinite; }
+    .beam-slow { stroke-dasharray: 10 46; animation: beam-flow 3.4s linear infinite; }
+    .core-ring { animation: core-ping 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .wave-track { animation: wave-slide 5.5s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .ping-dot, .beam, .beam-slow, .core-ring, .wave-track { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <pattern id="bp-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EDE8DF" stroke-opacity="0.045" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1" fill="#EDE8DF" fill-opacity="0.08"/>
+    </pattern>
+    <radialGradient id="ambient-orange" cx="80%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#FF5A1F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#111214" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambient-left" cx="14%" cy="18%" r="36%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#111214" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="65%" stop-color="#FF5A1F" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="0" y="0" width="1200" height="260" rx="14"/>
+    </clipPath>
+    <clipPath id="iso-wave-clip">
+      <rect x="56" y="198" width="440" height="34"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Base Graphite Canvas -->
+    <rect width="1200" height="260" fill="#111214"/>
+    <rect width="1200" height="260" fill="url(#bp-grid)"/>
+    <rect width="1200" height="260" fill="url(#ambient-orange)"/>
+    <rect width="1200" height="260" fill="url(#ambient-left)"/>
+
+    <!-- Top Ignition Orange hairline accent -->
+    <rect x="0" y="0" width="1200" height="2" fill="url(#accent-line)"/>
+
+    <!-- Subtle vertical separator between copy and telemetry graphic -->
+    <line x1="726" y1="28" x2="726" y2="232" stroke="#2B2D31" stroke-width="1" stroke-dasharray="3 5"/>
+
+    <!-- Eyebrow pill -->
+    <rect x="56" y="38" width="328" height="28" rx="14" fill="#1A1B1E" stroke="#2B2D31" stroke-width="1"/>
+    <circle cx="75" cy="52" r="4" fill="#FF5A1F" class="ping-dot"/>
+    <circle cx="75" cy="52" r="3.5" fill="#FF5A1F"/>
+    <text x="90" y="56" fill="#EDE8DF" font-size="11" font-weight="600" letter-spacing="0.06em" class="mono">KARACHI, PK · COMPUTER ENGINEERING</text>
+
+    <!-- Display Name -->
+    <text x="56" y="128" fill="#EDE8DF" font-size="50" font-weight="700" letter-spacing="-0.025em" class="sans">MUHAMMAD TAHA ALI</text>
+
+    <!-- Subtitle -->
+    <text x="56" y="166" fill="#9A948A" font-size="19" font-weight="500" class="sans">
+      Systems Programming <tspan fill="#FF5A1F">·</tspan> Linux Security <tspan fill="#FF5A1F">·</tspan> DSP
+    </text>
+
+    <!-- Subtle live carrier oscilloscope strip under subtitle -->
+    <g clip-path="url(#iso-wave-clip)">
+      <line x1="56" y1="215" x2="496" y2="215" stroke="#2B2D31" stroke-width="1"/>
+      <g class="wave-track">
+        <path d="M56 215 Q76 199 96 215 T136 215 T176 215 T216 215 T256 215 T296 215 T336 215 T376 215 T416 215 T456 215 T496 215 T536 215 T576 215 T616 215 T656 215"
+              fill="none" stroke="#9A948A" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M56 215 Q76 203 96 215 T136 215 L154 202 L162 225 L172 215 T216 215 Q236 203 256 215 T296 215 L314 202 L322 225 L332 215 T376 215 Q396 203 416 215 T456 215 L474 202 L482 225 L492 215 T536 215 Q556 203 576 215 T616 215 L634 202 L642 225 L652 215"
+              fill="none" stroke="#FF5A1F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text x="512" y="219" fill="#9A948A" font-size="10.5" class="mono">mtahaali04.github.io</text>
+
+    <!-- Right-side Isometric Telemetry Stack (centered at 962, 132) -->
+    <!-- Bottom Plane: Ring-0 -->
+    <polygon points="962,138 1038,182 962,226 886,182" fill="#17181B" stroke="#585B62" stroke-width="1.2"/>
+    <line x1="924" y1="160" x2="1000" y2="204" stroke="#EDE8DF" stroke-opacity="0.1" stroke-width="0.8"/>
+    <line x1="1000" y1="160" x2="924" y2="204" stroke="#EDE8DF" stroke-opacity="0.1" stroke-width="0.8"/>
+    <circle cx="922" cy="186" r="3" fill="#FF5A1F"/>
+    <line x1="919" y1="186" x2="862" y2="186" stroke="#FF5A1F" stroke-width="1"/>
+    <text x="854" y="190" text-anchor="end" fill="#FF5A1F" font-size="10.5" font-weight="600" class="mono">SIGSTOP</text>
+    <circle cx="1002" cy="186" r="2.2" fill="#EDE8DF"/>
+    <line x1="1004" y1="186" x2="1058" y2="186" stroke="#585B62" stroke-width="1"/>
+    <text x="1066" y="190" text-anchor="start" fill="#9A948A" font-size="10.5" class="mono">ring-0</text>
+
+    <!-- Vertical Bus Lines -->
+    <line x1="962" y1="78" x2="962" y2="182" stroke="#FF5A1F" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 3"/>
+    <line x1="962" y1="78" x2="962" y2="182" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" class="beam"/>
+    <line x1="886" y1="78" x2="886" y2="182" stroke="#3C3F46" stroke-width="0.9" stroke-dasharray="2 4"/>
+    <line x1="1038" y1="78" x2="1038" y2="182" stroke="#3C3F46" stroke-width="0.9" stroke-dasharray="2 4"/>
+
+    <!-- Middle Plane: eBPF Probe -->
+    <polygon points="962,86 1038,130 962,174 886,130" fill="#1A1B1E" fill-opacity="0.94" stroke="#9A948A" stroke-width="1.2"/>
+    <polygon points="962,102 1008,130 962,158 916,130" fill="none" stroke="#FF5A1F" stroke-width="1.25"/>
+    <polygon points="962,102 1008,130 962,158 916,130" fill="none" stroke="#EDE8DF" stroke-width="1.5" stroke-linecap="round" class="beam-slow"/>
+    <circle cx="962" cy="130" r="6" fill="none" stroke="#FF5A1F" stroke-width="1.2" class="core-ring"/>
+    <circle cx="962" cy="130" r="4.5" fill="#FF5A1F"/>
+    <circle cx="916" cy="130" r="2.2" fill="#FF5A1F"/>
+    <line x1="914" y1="130" x2="862" y2="130" stroke="#9A948A" stroke-width="1"/>
+    <line x1="914" y1="130" x2="862" y2="130" stroke="#FF5A1F" stroke-width="1.5" class="beam-slow"/>
+    <text x="854" y="134" text-anchor="end" fill="#EDE8DF" font-size="10.5" class="mono">openat</text>
+    <circle cx="1008" cy="130" r="2.2" fill="#FF5A1F"/>
+    <line x1="1010" y1="130" x2="1058" y2="130" stroke="#9A948A" stroke-width="1"/>
+    <line x1="1010" y1="130" x2="1058" y2="130" stroke="#FF5A1F" stroke-width="1.5" class="beam"/>
+    <text x="1066" y="134" text-anchor="start" fill="#EDE8DF" font-size="10.5" class="mono">execve</text>
+
+    <!-- Top Plane: Signal Spectrum + Harmonic Comb -->
+    <polygon points="962,34 1038,78 962,122 886,78" fill="#17181B" fill-opacity="0.9" stroke="#EDE8DF" stroke-opacity="0.55" stroke-width="1.2"/>
+    <line x1="924" y1="56" x2="1000" y2="100" stroke="#EDE8DF" stroke-opacity="0.1" stroke-width="0.8"/>
+    <line x1="1000" y1="56" x2="924" y2="100" stroke="#EDE8DF" stroke-opacity="0.1" stroke-width="0.8"/>
+    <path d="M904 82 L922 80 L930 48 L938 80 L954 78 L962 56 L970 78 L986 78 L994 64 L1002 78 L1020 76"
+          fill="none" stroke="#EDE8DF" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M904 82 L922 80 L930 48 L938 80 L954 78 L962 56 L970 78 L986 78 L994 64 L1002 78 L1020 76"
+          fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" class="beam"/>
+    <circle cx="930" cy="48" r="2.5" fill="#FF5A1F"/>
+    <text x="930" y="38" text-anchor="middle" fill="#FF5A1F" font-size="9.5" font-weight="600" class="mono">f0</text>
+    <circle cx="962" cy="56" r="2.3" fill="#FF5A1F"/>
+    <text x="962" y="29" text-anchor="middle" fill="#FF5A1F" font-size="9.5" font-weight="600" class="mono">2f0</text>
+    <circle cx="994" cy="64" r="2.1" fill="#FF5A1F"/>
+    <text x="994" y="47" text-anchor="middle" fill="#FF5A1F" font-size="9.5" font-weight="600" class="mono">3f0</text>
+
+    <!-- Corner metadata -->
+    <text x="1152" y="40" text-anchor="end" fill="#9A948A" font-size="10" letter-spacing="0.06em" class="mono">eBPF · DSP · SYSTEMS</text>
+    <text x="1152" y="232" text-anchor="end" fill="#9A948A" font-size="10" letter-spacing="0.06em" class="mono">GRAPHITE // BONE // ORANGE</text>
+  </g>
+
+  <!-- Outer hairline border -->
+  <rect x="0.5" y="0.5" width="1199" height="259" rx="14" stroke="#2B2D31" stroke-width="1"/>
+</svg>
